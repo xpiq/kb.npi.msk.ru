@@ -7,6 +7,7 @@ services:
       MEDIA_PUBLIC_URL: https://media.npi.msk.ru
     extra_hosts:
       - "wiki.npi.msk.ru:10.233.100.102"
+      - "sso.npi.msk.ru:10.233.100.102"
     ports:
       - "3000:3000"
     depends_on:
@@ -22,6 +23,7 @@ services:
       - ./patches/Model.js:/opt/outline/build/server/models/base/Model.js:ro
       - ./patches/shareDomains.js:/opt/outline/build/server/middlewares/shareDomains.js:ro
       - ./patches/index.html:/opt/outline/build/app/index.html:ro
+      - ./secrets/outline_oidc_client_secret:/run/secrets/outline_oidc_client_secret:ro
 
   qr:
     build: ./qr-service

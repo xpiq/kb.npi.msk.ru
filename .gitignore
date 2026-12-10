@@ -5,6 +5,9 @@ docker.env
 *.tmp
 node_modules/
 deployment/
+secrets/
+token.txt
+backups/
 
 
 docker.env.bak

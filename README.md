@@ -50,12 +50,17 @@ hostname are in `nginx/`.
 public RustDesk download instruction at
 `https://kb.it-help.online/kb478550122`. The vhost uses the existing
 `*.npi.msk.ru` certificate and does not proxy to, or modify, the Outline
-service. Its DNS A record must point to the shared Nginx proxy
-(`79.137.227.154` in public DNS and `10.233.100.102` in internal split-DNS).
+service. Public DNS points to `79.137.227.154`; the gateway forwards only
+ports 80 and 443 to the shared Nginx proxy at `10.233.100.102`, while the
+RustDesk ports 21115-21117 continue to the RustDesk server at
+`10.233.100.123`. The internal split-DNS record must remain
+`rust.npi.msk.ru -> 10.233.100.123` so internal RustDesk clients are not
+broken. Internal browser redirection, if required, must therefore be served
+separately on ports 80/443 of that RustDesk host.
 
-The reviewed, confirmation-gated Keycloak migration procedure and the current
-four-user mapping preview are in `docs/sso-keycloak-rollout.md`. No SSO changes
-are applied by that document.
+The deployed Keycloak configuration, recovery path, validation results, and
+four-user mapping status are in `docs/sso-keycloak-rollout.md`. No secrets
+are stored in this repository.
 
 ## Storj status
 
